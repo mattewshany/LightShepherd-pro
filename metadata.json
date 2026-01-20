@@ -1,0 +1,9 @@
+{
+  "name": "LightShepherd",
+  "description": "A premium, global digital spiritual companion for Christians with AI-driven theology, Scripture, Liturgy, and interactive spiritual engagement.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

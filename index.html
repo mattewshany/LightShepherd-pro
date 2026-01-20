@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LightShepherd | Digital Cathedral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --base-font-size: 18px;
+            --bg-gradient: radial-gradient(circle at 50% 40%, #1e40af 0%, #172554 40%, #0f172a 70%, #020617 100%);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --panel-bg: rgba(15, 23, 42, 0.85);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --gold-primary: #fcd34d;
+            --gold-secondary: #d97706;
+        }
+
+        body.light-mode {
+            --bg-gradient: radial-gradient(circle at 50% 40%, #fefce8 0%, #fef3c7 40%, #f5f5f4 70%, #e7e5e4 100%);
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --panel-bg: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --gold-primary: #b45309;
+            --gold-secondary: #92400e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-size: var(--base-font-size);
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 158, 11, 0.4);
+        }
+
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-merriweather { font-family: 'Merriweather', serif; }
+        .font-cairo { font-family: 'Cairo', sans-serif; }
+        .font-amiri { font-family: 'Amiri', serif; }
+
+        @keyframes flame {
+          0% { transform: scale(1, 1) rotate(0deg); opacity: 0.8; }
+          50% { transform: scale(1.1, 1.2) rotate(2deg); opacity: 1; }
+          100% { transform: scale(1, 1) rotate(0deg); opacity: 0.8; }
+        }
+        .candle-flame {
+          animation: flame 0.6s infinite ease-in-out;
+        }
+        .glass-panel {
+          background: var(--panel-bg);
+          backdrop-filter: blur(12px);
+          border: 1px solid var(--border-color);
+          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .divine-glow {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+        }
+        .divine-border-top {
+            border-top: 2px solid rgba(245, 158, 11, 0.4);
+        }
+        .animate-slide-up {
+            animation: slideUpFade 0.6s ease-out forwards;
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .divine-paper {
+            background-color: #f8f5f0;
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            color: #1e293b;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(to bottom right, var(--gold-primary), var(--gold-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .light-mode .text-slate-100 { color: #0f172a; }
+        .light-mode .text-slate-200 { color: #1e293b; }
+        .light-mode .text-slate-300 { color: #334155; }
+        .light-mode .text-slate-400 { color: #475569; }
+        .light-mode .text-slate-500 { color: #64748b; }
+        .light-mode .bg-slate-800 { background-color: #f1f5f9; }
+        .light-mode .bg-slate-900 { background-color: #e2e8f0; }
+        .light-mode .bg-slate-950 { background-color: #cbd5e1; }
+        .light-mode .border-white\/5 { border-color: rgba(0, 0, 0, 0.05); }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
